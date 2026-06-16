@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GitHub Explorer</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <i class="fa-brands fa-github"></i>
+      <h1>GitHub Explorer</h1>
+    </div>
+    <form id="search-form">
+      <input type="text" id="search-input" placeholder="Search username..." required>
+      <button type="submit">Search</button>
+    </form>
+  </header>
+
+  <main>
+    <!-- New Enhanced Landing Page -->
+    <div id="landing-page">
+      <div class="hero">
+        <h2>Explore GitHub Profiles Like a Pro</h2>
+        <p>Instantly fetch user data, view their top open-source projects, and sort their repositories with lightning speed.</p>
+      </div>
+
+      <div class="features-container">
+        <div class="feature-box">
+          <i class="fa-solid fa-bolt"></i>
+          <h3>Lightning Fast</h3>
+          <p>Get real-time data directly from the GitHub API without delays.</p>
+        </div>
+        <div class="feature-box">
+          <i class="fa-solid fa-filter"></i>
+          <h3>Sort Repositories</h3>
+          <p>Easily sort repositories by stars and forks to find the best work.</p>
+        </div>
+        <div class="feature-box">
+          <i class="fa-solid fa-moon"></i>
+          <h3>Dark Theme</h3>
+          <p>A beautiful, developer-friendly dark interface that is easy on the eyes.</p>
+        </div>
+      </div>
+
+      <div class="trending-section">
+        <h3>🔥 Try Searching These Legends:</h3>
+        <div class="trending-grid">
+          <div class="trending-card" data-username="torvalds">
+            <img src="https://avatars.githubusercontent.com/u/1024025?v=4" alt="Linus Torvalds">
+            <p>Linus Torvalds</p>
+          </div>
+          <div class="trending-card" data-username="yyx990803">
+            <img src="https://avatars.githubusercontent.com/u/499550?v=4" alt="Evan You">
+            <p>Evan You</p>
+          </div>
+          <div class="trending-card" data-username="gaearon">
+            <img src="https://avatars.githubusercontent.com/u/810438?v=4" alt="Dan Abramov">
+            <p>Dan Abramov</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Error Message -->
+    <div id="message-container" style="display: none;"></div>
+
+    <!-- Hidden Content Area -->
+    <div id="content" style="display: none;">
+      <aside class="sidebar">
+        <div class="card" id="profile-container">
+          <!-- Profile will load here -->
+        </div>
+      </aside>
+
+      <section class="repo-section">
+        <div class="repo-header card">
+          <h2>Repositories</h2>
+          <div class="sort-controls">
+            <button onclick="sortRepos('stars')">Stars</button>
+            <button onclick="sortRepos('forks')">Forks</button>
+          </div>
+        </div>
+        <div id="repo-grid" class="repo-grid">
+          <!-- Repos will load here -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
